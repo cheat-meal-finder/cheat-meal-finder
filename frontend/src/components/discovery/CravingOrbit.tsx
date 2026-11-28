@@ -256,6 +256,7 @@ export default function CravingOrbit() {
     <section
       ref={heroRef}
       aria-labelledby="craving-heading"
+      data-hero-slide={activeDish.id}
       className="relative isolate flex min-h-screen w-full flex-col overflow-hidden text-cream"
       style={{
         backgroundColor: activeDish.background,
@@ -409,7 +410,11 @@ export default function CravingOrbit() {
 
           <div className="street-hero-right min-w-0 text-center lg:pl-4 lg:text-left">
             <div className="mb-5 inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-2 text-[10px] font-bold tracking-[0.25em] text-mustard backdrop-blur-md">
-              {activeDish.category}
+              {activeDish.category.split(" ").map((word, index) => (
+                <span key={word} className={index === 0 ? "hero-category-first" : "hero-category-second"}>
+                  {index > 0 && " "}{word}
+                </span>
+              ))}
             </div>
 
             <div>
