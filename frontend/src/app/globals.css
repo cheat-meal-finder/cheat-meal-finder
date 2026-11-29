@@ -17840,3 +17840,13 @@ section[data-hero-slide][data-hero-slide] .street-hero-right > div:first-child .
     padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
   }
 }
+/* Shared discovery footer: mobile dock clearance inside dark background */
+@media (max-width: 1023px) {
+  body:has(.cmf-mobile-nav):has(footer[aria-label="Cheat Meal Finder website footer"]) {
+    padding-bottom: 0;
+  }
+
+  body:has(.cmf-mobile-nav) footer[aria-label="Cheat Meal Finder website footer"] {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  }
+}
