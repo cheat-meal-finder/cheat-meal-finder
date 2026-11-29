@@ -477,7 +477,7 @@ export default function CravingSpotlight() {
 
                 <div
                   key={activeDish.id}
-                  className="relative flex h-[290px] w-full items-center justify-center px-2 sm:h-[440px] sm:px-4 lg:h-[620px] lg:w-[120%] motion-safe:animate-[craving-flavor-story-enter_700ms_ease-out_both]"
+                  className="relative flex h-[290px] w-full items-center justify-center px-2 pb-8 lg:pb-0 sm:h-[440px] sm:px-4 lg:h-[620px] lg:w-[120%] motion-safe:animate-[craving-flavor-story-enter_700ms_ease-out_both]"
                 >
                   <DishImage dish={activeDish} />
                 </div>
@@ -493,7 +493,7 @@ export default function CravingSpotlight() {
                   Explore The Menu
                 </p>
 
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+                <div className="flex w-full min-w-0 gap-2 overflow-x-auto py-1 sm:gap-3">
                   {state.dishes.map((dish, index) => {
                     const active = index === activeIndex;
 
@@ -504,12 +504,12 @@ export default function CravingSpotlight() {
                         aria-label={`Show ${dish.name}`}
                         aria-pressed={active}
                         onClick={() => selectDish(index)}
-                        className={`min-h-[52px] min-w-0 rounded-full border px-3 py-3 text-center text-xs font-bold leading-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#234332] ${active
+                        className={`min-h-11 w-max shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-center text-xs font-bold leading-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#234332] ${active
                             ? "border-[#234332] bg-[#234332] text-[#F4F6EF]"
                             : "border-[#234332]/30 bg-white/25 text-[#173323]"
                           }`}
                       >
-                        <span className="break-words">{dish.name}</span>
+                        <span>{dish.name}</span>
                       </button>
                     );
                   })}
